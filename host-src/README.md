@@ -187,6 +187,11 @@ Then, on the server, mint an operator token
 (`sudo -u goober goober-host token create --config /srv/goober/host/host.json --name claude-code --claude`)
 and use it from your laptop: `GOOBER_URL=https://your.domain GOOBER_TOKEN=... tools/goober.py push playground site/`.
 
+To leave: `tools/download.py OUT` (or `just download OUT`) pulls every site's static content
+(stored files, attachments, and the rendered site) with the same `GOOBER_URL` and `GOOBER_TOKEN`,
+and `tools/teardown.sh you@server` (`just teardown`) removes goober from the server, as if it
+was never installed; give it `--dry-run` first. `HUMAN.md` has both.
+
 Agents whose connectors only speak OAuth (Grok) need no token: give them
 `https://your.domain/goober-operations-mcp` and choose OAuth. They send you to sign in as a
 host operator (an address in `identity.operators`, by an emailed code) and ask you to allow

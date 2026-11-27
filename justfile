@@ -137,6 +137,17 @@ reload dir=dir:
 deploy target *args:
     {{host_src}}/tools/deploy.sh {{target}} {{args}}
 
+# Download every site's static content from the running host for DIR into DEST: stored files,
+# attachments, and the rendered site, per domain. For a server: GOOBER_URL=https://example.com
+# GOOBER_TOKEN=... just download DEST. Extra arguments are the domains wanted (default: all).
+download dest *domains:
+    python3 {{host_src}}/tools/download.py {{quote(dest)}} {{domains}}
+
+# Remove goober from a server over ssh, as if it was never installed. This deletes its data:
+# run it with --dry-run first. Also --user LOGIN, --run-as NAME, --keep-packages, --yes.
+teardown target *args:
+    {{host_src}}/tools/teardown.sh {{target}} {{args}}
+
 # Play the example products (leads, ranches) end to end against the running host, as GrokBot would.
 products-e2e dir=dir url="http://localhost:8080":
     python3 -I {{host_src}}/tools/products_e2e.py --config {{trim_start_match(dir, "dir=")}}/host.json --url {{trim_start_match(url, "url=")}}

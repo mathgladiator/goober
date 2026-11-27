@@ -1231,6 +1231,19 @@ At the human's request after 054:
       operators' mail, and a richer client (055 § 7); admin@ in 041's list (055 § 6).
 - [ ] The Mail and Promote views' new parts tried in a browser.
 
+### Hiatus: leaving (2026-11-27)
+Goober is on hiatus (`END.md`). At the human's request, the way out:
+- [x] `tools/download.py` (`just download DEST`): every site's static content through the
+      operator endpoint and the public site: `source/` as stored, `attachments/`, and `site/` as a
+      signed-out visitor gets it, with `_redirects` and a `DOWNLOAD.json` of what was skipped.
+      Checked against the demo host (source identical to `storage/content/`). Not downloaded:
+      box routes, databases, drafts' rendered pages, pages behind a sign-in, private attachments.
+- [x] `tools/teardown.sh` and `tools/server-teardown.sh` (`just teardown SERVER`): removes what
+      `server-bootstrap.sh` put on a server (units, users and homes, binary, sysctl, Caddy's
+      configuration, and the packages apt's history says the deploys installed). Checked in a
+      Debian 13 container with a stand-in `systemctl`: files, users, and packages afterward match
+      before the install. **Not yet run against a real server**, and neither tool has a CTest.
+
 ### Later, not planned yet
 Domain registry (015), configs and rewrites (012), write sets (025),
 access patterns and generators (020, 028, 110, 120), sourcing (023),

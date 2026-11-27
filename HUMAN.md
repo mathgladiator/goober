@@ -570,6 +570,39 @@ People can delete their own account on the site's account page (/identity/accoun
 asks you instead, have Grok run `user_delete` with their address and why. The panel's
 **Operators** view lists deletions that a box hasn't erased yet; past 30 days they show in red.
 
+## Leaving: download the sites, then remove goober
+
+**Download every site's static content** to your laptop. It needs an operator token (on the
+server: `sudo -u goober goober-host token create --config /srv/goober/host/host.json --name download`):
+
+```sh
+GOOBER_URL=https://example.com GOOBER_TOKEN=... just download ~/goober-sites
+```
+
+Each site gets `~/goober-sites/<domain>/`: `source/` (every stored file as stored: pages,
+templates, partials, data, CSS, images), `attachments/`, and `site/`, the site as a signed-out
+visitor gets it, which any static file server can serve as it is (`_redirects` lists the
+redirects). `DOWNLOAD.json` says what was skipped: drafts, pages that need a sign-in, private
+attachments. What boxes answer and what databases hold isn't static content: export databases
+with `goober-host db export` (section "Fetch an export Grok made"), and the S3 backups stay
+where they are.
+
+**Remove goober from the server**, as if it was never installed. This deletes every site's
+data there, so download first, and look before you leap:
+
+```sh
+just teardown example.com --dry-run     # says what would go; changes nothing
+just teardown example.com               # asks you to type the server's name
+```
+
+It stops and removes the units, the `goober` and `stalwart` users with `/srv/goober` and
+`/srv/stalwart`, the binary, the multipath TCP setting, and Caddy's goober configuration
+(`Caddyfile.before-goober` goes back), then purges the packages the deploys installed that
+weren't there before, read from apt's history, unless that would take other packages too
+(`--keep-packages` leaves them). It can't put back: packages a deploy upgraded, the journal's
+old lines, apt's history. It doesn't touch the S3 bucket, DNS (A, MX, DKIM), or SES; its last
+lines list what is left on your laptop (`~/.config/goober/`, the Claude Code MCP entry).
+
 ## When in doubt
 
 `READINESS.md` says what is built and what isn't; `design/QUESTIONS.md` lists the decisions
