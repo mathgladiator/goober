@@ -143,8 +143,8 @@ deploy target *args:
 download dest *domains:
     python3 {{host_src}}/tools/download.py {{quote(dest)}} {{domains}}
 
-# Pull every key in a server's key store over ssh into DEST/keys (system/ and tenant/), readable
-# by you alone. Reads files only: the host needn't be running. Also a DIR, --user LOGIN, --storage PATH.
+# Pull every key in a server's key store over ssh into DEST/keys (system/ and tenant/), and the
+# configs around it into DEST/config (host.json, Caddyfile, units, Stalwart's), readable by you alone. Reads files only: the host needn't be running. Also a DIR, --user LOGIN, --storage PATH.
 key-extract target dest *args:
     {{host_src}}/tools/key-extract.sh {{target}} {{quote(dest)}} {{args}}
 

@@ -1240,7 +1240,8 @@ Goober is on hiatus (`END.md`). At the human's request, the way out:
       box routes, databases, drafts' rendered pages, pages behind a sign-in, private attachments.
 - [x] `tools/key-extract.sh` (`just key-extract SERVER DEST`): the key store (`storage/keys/`,
       system and tenant) over ssh with sudo and tar, none of goober's code, so the host needn't
-      run; only plain files under `keys/` are unpacked, 0600, and the server's staging copy is
+      run; and the configs around it into `config/` (host.json and deploy/, the Caddyfile, the
+      units, the sysctl file, Stalwart's config, credential, and hook token, the SMTP password file); only plain files under `keys/` are unpacked, 0600, and the server's staging copy is
       removed. Checked in a Debian 13 container with its own sshd (a `"storage"` path from
       host.json, a planted symlink refused, a missing store). Not tried with a sudo that asks
       for a password, nor on a real server.

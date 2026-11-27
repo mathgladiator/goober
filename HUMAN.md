@@ -595,6 +595,11 @@ over ssh, as files only you can read:
 just key-extract example.com ~/goober-keys     # ~/goober-keys/keys/system/..., keys/tenant/<tenant>/...
 ```
 
+The configuration the keys belong to comes too, in `~/goober-keys/config/`: `host/host.json` (the
+domains, tenants, mailer, and the backup bucket the keys are for) and `host/deploy/`, Caddy's
+`Caddyfile`, the systemd units, Stalwart's config, credential, and hook token, and the SMTP
+password file when `host.json` names one. Some of those hold secrets as well.
+
 It reads the files with sudo and tar and runs none of goober's code, so it works with the host
 stopped. It lists names and sizes, never values. The values are plain text: keep the folder safe.
 
