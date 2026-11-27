@@ -114,7 +114,7 @@ echo "── removing goober from $(hostname)${DRY:+ (a dry run: nothing changes
 if [[ -z "$DRY" && -z "$YES" ]]; then
   [[ -t 0 ]] || die "no terminal to confirm in; pass --yes"
   echo "   This deletes $HOME_DIR with every site's data, and the host's local backups."
-  echo "   Download what you want to keep first (tools/download.py; goober-host db export)."
+  echo "   Download what you want to keep first (tools/download.py, tools/key-extract.sh, goober-host db export)."
   read -r -p "   Type this machine's name ($(hostname)) to go on: " answer
   [[ "$answer" == "$(hostname)" ]] || die "not confirmed; nothing changed"
 fi

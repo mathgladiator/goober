@@ -1238,6 +1238,12 @@ Goober is on hiatus (`END.md`). At the human's request, the way out:
       signed-out visitor gets it, with `_redirects` and a `DOWNLOAD.json` of what was skipped.
       Checked against the demo host (source identical to `storage/content/`). Not downloaded:
       box routes, databases, drafts' rendered pages, pages behind a sign-in, private attachments.
+- [x] `tools/key-extract.sh` (`just key-extract SERVER DEST`): the key store (`storage/keys/`,
+      system and tenant) over ssh with sudo and tar, none of goober's code, so the host needn't
+      run; only plain files under `keys/` are unpacked, 0600, and the server's staging copy is
+      removed. Checked in a Debian 13 container with its own sshd (a `"storage"` path from
+      host.json, a planted symlink refused, a missing store). Not tried with a sudo that asks
+      for a password, nor on a real server.
 - [x] `tools/teardown.sh` and `tools/server-teardown.sh` (`just teardown SERVER`): removes what
       `server-bootstrap.sh` put on a server (units, users and homes, binary, sysctl, Caddy's
       configuration, and the packages apt's history says the deploys installed). Checked in a

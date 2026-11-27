@@ -12,7 +12,7 @@
 # --yes doesn't ask; otherwise the server's name is typed there to confirm.
 #
 # This deletes every site's data on the server. Before it: tools/download.py for the sites'
-# static content, `goober-host db export` for databases, and the S3 backups, which it leaves.
+# static content, tools/key-extract.sh for the keys, `goober-host db export` for databases, and the S3 backups, which it leaves.
 set -euo pipefail
 
 main() {

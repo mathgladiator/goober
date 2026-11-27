@@ -143,6 +143,11 @@ deploy target *args:
 download dest *domains:
     python3 {{host_src}}/tools/download.py {{quote(dest)}} {{domains}}
 
+# Pull every key in a server's key store over ssh into DEST/keys (system/ and tenant/), readable
+# by you alone. Reads files only: the host needn't be running. Also a DIR, --user LOGIN, --storage PATH.
+key-extract target dest *args:
+    {{host_src}}/tools/key-extract.sh {{target}} {{quote(dest)}} {{args}}
+
 # Remove goober from a server over ssh, as if it was never installed. This deletes its data:
 # run it with --dry-run first. Also --user LOGIN, --run-as NAME, --keep-packages, --yes.
 teardown target *args:

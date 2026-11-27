@@ -587,8 +587,19 @@ attachments. What boxes answer and what databases hold isn't static content: exp
 with `goober-host db export` (section "Fetch an export Grok made"), and the S3 backups stay
 where they are.
 
+**Pull the keys.** Every key in the host's key store (the backup key that reads the S3 backups,
+the vault key, the AWS keys, services' credentials, each tenant's keys) comes to your laptop
+over ssh, as files only you can read:
+
+```sh
+just key-extract example.com ~/goober-keys     # ~/goober-keys/keys/system/..., keys/tenant/<tenant>/...
+```
+
+It reads the files with sudo and tar and runs none of goober's code, so it works with the host
+stopped. It lists names and sizes, never values. The values are plain text: keep the folder safe.
+
 **Remove goober from the server**, as if it was never installed. This deletes every site's
-data there, so download first, and look before you leap:
+data there, so download and pull the keys first, and look before you leap:
 
 ```sh
 just teardown example.com --dry-run     # says what would go; changes nothing
